@@ -1,6 +1,6 @@
 ---
 name: retry-kafka
-description: "Apply retry logic for transient Kafka consumer and producer failures in Python, Go, or C#. Detect consumer handlers that crash on broker/network errors without a dead-letter fallback, and non-idempotent producers, then recommend retry with backoff plus safe failure handling."
+description: "Apply retry logic for transient Kafka consumer and producer failures in Python or C#. Detect consumer handlers that crash on broker/network errors without a dead-letter fallback, and non-idempotent producers, then recommend retry with backoff plus safe failure handling."
 ---
 
 # Kafka Retry Pattern Expert
@@ -90,7 +90,6 @@ Load the reference file matching the file you're working in — each covers the 
 | Language | File extension | Reference |
 |----------|----------------|-----------|
 | Python | `.py` | [python-examples.md](./references/python-examples.md) |
-| Go | `.go` | [golang-examples.md](./references/golang-examples.md) |
 | C# | `.cs` | [csharp-examples.md](./references/csharp-examples.md) |
 
 ## Common Mistakes
@@ -121,10 +120,8 @@ When suggesting Kafka retry:
 ## Language-Specific Tips
 
 - **Python:** Wrap the handler with a retry decorator using `time.sleep`/`await asyncio.sleep`; on exhaustion, produce to a `<topic>.dlq` topic via the producer client before committing the offset. Full details in [python-examples.md](./references/python-examples.md).
-- **Go:** Wrap the handler call in the consumer loop with a small `withRetry(ctx, fn func() error) error` helper; classify errors with `errors.Is`/`errors.As` against the client library's transient error codes. Full details in [golang-examples.md](./references/golang-examples.md#go-specific-tips).
 - **C#:** Use the Confluent.Kafka .NET client's `ConsumeException.Error.IsFatal`/`IsBrokerError` to classify, and set `EnableIdempotence = true` on the `ProducerConfig`. Full details in [csharp-examples.md](./references/csharp-examples.md#c-specific-tips).
 
 ## References
 - **Python**: [python-examples.md](./references/python-examples.md)
-- **Go**: [golang-examples.md](./references/golang-examples.md)
 - **C#**: [csharp-examples.md](./references/csharp-examples.md)

@@ -1,6 +1,6 @@
 ---
 name: transactional-outbox
-description: "Apply the Transactional Outbox pattern in Python or Go to ensure reliable event publishing. Detect database mutations that need external notifications and ensure atomic write of domain data with event entries."
+description: "Apply the Transactional Outbox pattern in Python to ensure reliable event publishing. Detect database mutations that need external notifications and ensure atomic write of domain data with event entries."
 ---
 
 # Transactional Outbox Pattern Expert
@@ -45,7 +45,7 @@ Some code paths that mutate an entity (e.g. update, delete) publish an event and
 
 **CORRECT (transactional outbox):** in one transaction, insert the domain row **and** an outbox row describing the event, then commit once. A separate relay process polls unprocessed outbox rows, publishes them to the broker, and marks them processed — retrying on failure. Because the outbox row is part of the same transaction as the domain write, they are always consistent: either both are committed or neither is.
 
-See the language reference for full WRONG/CORRECT code, an update/cancel example, and the relay implementation: [Python](./references/python-examples.md) · [Go](./references/golang-examples.md)
+See the language reference for full WRONG/CORRECT code, an update/cancel example, and the relay implementation: [Python](./references/python-examples.md)
 
 ### Outbox Schema
 
@@ -83,7 +83,7 @@ Verify, regardless of language:
 2. **Atomic rollback** — if the outbox insert fails, the domain row is rolled back too (and vice versa).
 3. **Correct event type** — updates produce `"UPDATED"`, cancellations produce `"CANCELLED"`, etc. (not always `"CREATED"`).
 
-See the language reference for concrete test code: [Python](./references/python-examples.md#testing-patterns) · [Go](./references/golang-examples.md#testing-patterns)
+See the language reference for concrete test code: [Python](./references/python-examples.md#testing-patterns)
 
 ## Quick Decision Tree
 
@@ -115,7 +115,6 @@ Load the reference file matching the file you're working in — each covers the 
 | Language | File extension | Reference |
 |----------|----------------|-----------|
 | Python | `.py` | [python-examples.md](./references/python-examples.md) |
-| Go | `.go` | [golang-examples.md](./references/golang-examples.md) |
 
 ## Common Mistakes
 
@@ -144,11 +143,9 @@ When suggesting the Transactional Outbox pattern:
 ## Language-Specific Tips
 
 - **Python:** Use `async with session.begin()` (SQLAlchemy) so the domain row and outbox row share one transaction; run the relay as an asyncio task, Celery job, or cron script. Full details in [python-examples.md](./references/python-examples.md).
-- **Go:** Use `*sql.Tx` (or your ORM's transaction handle) with `defer tx.Rollback()` right after `BeginTx`; run the relay as its own goroutine/binary. Full details in [golang-examples.md](./references/golang-examples.md#go-specific-tips).
 
 ## References
 - **Python**: [python-examples.md](./references/python-examples.md)
-- **Go**: [golang-examples.md](./references/golang-examples.md)
 - **Pattern reference**: https://microservices.io/patterns/data/transactional-outbox.html
 
 ---

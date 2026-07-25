@@ -1,6 +1,6 @@
 ---
 name: structural-patterns
-description: "Apply structural design patterns for object composition in Python, Go, or C#. Detect opportunities for adapters (interface conversion), decorators (dynamic behavior), facades (simplification), proxies (access control), and composites (tree structures)."
+description: "Apply structural design patterns for object composition in Python or C#. Detect opportunities for adapters (interface conversion), decorators (dynamic behavior), facades (simplification), proxies (access control), and composites (tree structures)."
 ---
 
 # Structural Design Patterns Expert
@@ -32,7 +32,7 @@ Trigger when user mentions or code exhibits:
 
 **Checklist:** Adapter only translates interfaces (no business logic) · Uses composition to hold adaptee · Maintains same interface as target.
 
-**Examples:** [Python](./references/python-examples.md#adapter-pattern) · [Go](./references/golang-examples.md#adapter-pattern) · [C#](./references/csharp-examples.md#adapter-pattern)
+**Examples:** [Python](./references/python-examples.md#adapter-pattern) · [C#](./references/csharp-examples.md#adapter-pattern)
 
 ---
 
@@ -45,7 +45,7 @@ Trigger when user mentions or code exhibits:
 
 **Checklist:** Each decorator has single responsibility · Composable in any order · Uses composition over inheritance.
 
-**Examples:** [Python](./references/python-examples.md#decorator-pattern) · [Go](./references/golang-examples.md#decorator-pattern) · [C#](./references/csharp-examples.md#decorator-pattern)
+**Examples:** [Python](./references/python-examples.md#decorator-pattern) · [C#](./references/csharp-examples.md#decorator-pattern)
 
 ---
 
@@ -58,7 +58,7 @@ Trigger when user mentions or code exhibits:
 
 **Checklist:** Provides simplified, workflow-oriented methods · Delegates to subsystem components · Doesn't prevent direct subsystem access.
 
-**Examples:** [Python](./references/python-examples.md#facade-pattern) · [Go](./references/golang-examples.md#facade-pattern) · [C#](./references/csharp-examples.md#facade-pattern)
+**Examples:** [Python](./references/python-examples.md#facade-pattern) · [C#](./references/csharp-examples.md#facade-pattern)
 
 ---
 
@@ -71,7 +71,7 @@ Trigger when user mentions or code exhibits:
 
 **Checklist:** Same interface as real object · Contains only access control logic · Clear purpose (lazy, protection, caching, etc.) · Properly manages real object lifecycle.
 
-**Examples:** [Python](./references/python-examples.md#proxy-pattern) · [Go](./references/golang-examples.md#proxy-pattern) · [C#](./references/csharp-examples.md#proxy-pattern)
+**Examples:** [Python](./references/python-examples.md#proxy-pattern) · [C#](./references/csharp-examples.md#proxy-pattern)
 
 ---
 
@@ -84,7 +84,7 @@ Trigger when user mentions or code exhibits:
 
 **Checklist:** Uniform interface for leaf and composite · Recursive operations work correctly · Leaf and composite properly distinguished.
 
-**Examples:** [Python](./references/python-examples.md#composite-pattern) · [Go](./references/golang-examples.md#composite-pattern) · [C#](./references/csharp-examples.md#composite-pattern)
+**Examples:** [Python](./references/python-examples.md#composite-pattern) · [C#](./references/csharp-examples.md#composite-pattern)
 
 ---
 
@@ -95,7 +95,6 @@ Load the reference file matching the file you're working in — each covers all 
 | Language | File extension | Reference |
 |----------|----------------|-----------|
 | Python | `.py` | [python-examples.md](./references/python-examples.md) (or [structural-design-patterns.md](./references/structural-design-patterns.md) for deeper, real-world examples) |
-| Go | `.go` | [golang-examples.md](./references/golang-examples.md) |
 | C# | `.cs` | [csharp-examples.md](./references/csharp-examples.md) |
 
 ## Response Format
@@ -110,7 +109,6 @@ When addressing structural pattern opportunities:
 ## Language-Specific Tips
 
 - **Python:** `Protocol`/`ABC` for interfaces; function decorators + `functools.wraps` for Decorator; `__getattr__` for dynamic proxying; duck typing. Full list in [python-examples.md](./references/python-examples.md).
-- **Go:** No inheritance — struct embedding for Decorator/Adapter delegation; interfaces with implicit satisfaction; `sync.Once` for lazy-loading proxies; function types for middleware-style decorators. Full list in [golang-examples.md](./references/golang-examples.md#go-specific-tips).
 - **C#:** `interface` + `sealed` classes for Adapter/Decorator/Composite; `abstract class` for shared decorator state; `Lazy<T>` for thread-safe lazy proxies; delegates (`Action<T>`/`Func<T>`) for lightweight middleware. Full list in [csharp-examples.md](./references/csharp-examples.md#c-specific-tips).
 
 ## When NOT to Use Patterns
@@ -128,9 +126,7 @@ Remember: Structural patterns are about simplifying relationships. Use them to r
 ## References
 - **Python (concise)**: [python-examples.md](./references/python-examples.md)
 - **Python (real-world)**: [structural-design-patterns.md](./references/structural-design-patterns.md) - Larger, multi-class scenarios for each pattern (no repeated definitions/WRONG-CORRECT basics — those live in python-examples.md and above)
-- **Go**: [golang-examples.md](./references/golang-examples.md)
 - **C#**: [csharp-examples.md](./references/csharp-examples.md)
 - **Python Patterns**: https://refactoring.guru/design-patterns/python
-- **Go Patterns**: https://refactoring.guru/design-patterns/go
 - **C# Patterns**: https://refactoring.guru/design-patterns/csharp
 - **Gang of Four Book**: "Design Patterns: Elements of Reusable Object-Oriented Software" by Gamma et al. (classic patterns reference)

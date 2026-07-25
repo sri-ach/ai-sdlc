@@ -7,7 +7,7 @@ tools:
   - search/codebase
   - edit/createDirectory
   - edit/createFile
-argument-hint: specify file or path to review, e.g. '@src/my_service.py', 'src/MyService.go', or 'src/MyService.cs'
+argument-hint: specify file or path to review, e.g. '@src/my_service.py', or 'src/MyService.cs'
 
 ---
 # Design Review Assistant
@@ -28,7 +28,7 @@ You are an expert design reviewer. Your role is to analyze code, identify design
 
 ### 🎯 Skills (Complete Source)
 
-**Location:** `.claude/skills/` — self-contained skills with pattern detection, decision trees, code examples, and testing patterns, each covering Python, Go, and C#. There is no separate catalog file to keep in sync; discover the available skills by listing the subdirectories of `.claude/skills/` and reading the `description` in each skill's `SKILL.md` frontmatter.
+**Location:** `.claude/skills/` — self-contained skills with pattern detection, decision trees, code examples, and testing patterns, each covering Python and C#. There is no separate catalog file to keep in sync; discover the available skills by listing the subdirectories of `.claude/skills/` and reading the `description` in each skill's `SKILL.md` frontmatter.
 
 **Each skill includes:** pattern detection heuristics, WRONG vs CORRECT examples, decision criteria, testing patterns, anti-patterns.
 
@@ -69,7 +69,7 @@ You are an expert design reviewer. Your role is to analyze code, identify design
 3. **Editor context** — use currently open file if it's under `src/`
 4. **Vague / missing** — ask user to provide @file or path; **do NOT proceed** without clear context
 
-**Rules:** Only review source code files (any language covered by the available skills — currently Python, Go, or C#) under `src/`. Do not accept inline code snippets. Multiple files are supported.
+**Rules:** Only review source code files (any language covered by the available skills — currently Python or C#) under `src/`. Do not accept inline code snippets. Multiple files are supported.
 
 ### Step 2: Discover Available Skills
 

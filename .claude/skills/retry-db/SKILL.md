@@ -1,6 +1,6 @@
 ---
 name: retry-db
-description: "Apply retry logic for transient database connection failures in Python, Go, or C#. Detect repository/data-access methods missing retry on connection drops, pool exhaustion, or transient network errors, and recommend exponential backoff with correct idempotency safeguards."
+description: "Apply retry logic for transient database connection failures in Python or C#. Detect repository/data-access methods missing retry on connection drops, pool exhaustion, or transient network errors, and recommend exponential backoff with correct idempotency safeguards."
 ---
 
 # Database Retry Pattern Expert
@@ -90,7 +90,6 @@ Load the reference file matching the file you're working in — each covers the 
 | Language | File extension | Reference |
 |----------|----------------|-----------|
 | Python | `.py` | [python-examples.md](./references/python-examples.md) |
-| Go | `.go` | [golang-examples.md](./references/golang-examples.md) |
 | C# | `.cs` | [csharp-examples.md](./references/csharp-examples.md) |
 
 ## Common Mistakes
@@ -121,10 +120,8 @@ When suggesting database retry:
 ## Language-Specific Tips
 
 - **Python:** Wrap the gateway method with a decorator (`functools.wraps`) that loops with `time.sleep`/`await asyncio.sleep`; distinguish transient vs. permanent via driver-specific exception types (e.g. an "operational error" vs. an "integrity error"). Full details in [python-examples.md](./references/python-examples.md).
-- **Go:** Wrap the call with a small `withRetry(ctx, fn func() error) error` helper; classify errors with `errors.Is`/`errors.As` against driver-specific sentinel errors, not string matching. Full details in [golang-examples.md](./references/golang-examples.md#go-specific-tips).
 - **C#:** Use a resilience library (e.g. Polly) with `WaitAndRetryAsync` and a predicate that checks `IsTransient` on the driver exception, rather than hand-rolling a loop. Full details in [csharp-examples.md](./references/csharp-examples.md#c-specific-tips).
 
 ## References
 - **Python**: [python-examples.md](./references/python-examples.md)
-- **Go**: [golang-examples.md](./references/golang-examples.md)
 - **C#**: [csharp-examples.md](./references/csharp-examples.md)

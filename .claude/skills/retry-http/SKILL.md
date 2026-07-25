@@ -1,6 +1,6 @@
 ---
 name: retry-http
-description: "Apply retry logic for transient outbound HTTP failures in Python, Go, or C#. Detect HTTP client calls missing retry on 5xx responses or network timeouts, and recommend exponential backoff that never retries 4xx errors or non-idempotent requests without a safeguard."
+description: "Apply retry logic for transient outbound HTTP failures in Python or C#. Detect HTTP client calls missing retry on 5xx responses or network timeouts, and recommend exponential backoff that never retries 4xx errors or non-idempotent requests without a safeguard."
 ---
 
 # HTTP Retry Pattern Expert
@@ -88,7 +88,6 @@ Load the reference file matching the file you're working in — each covers the 
 | Language | File extension | Reference |
 |----------|----------------|-----------|
 | Python | `.py` | [python-examples.md](./references/python-examples.md) |
-| Go | `.go` | [golang-examples.md](./references/golang-examples.md) |
 | C# | `.cs` | [csharp-examples.md](./references/csharp-examples.md) |
 
 ## Common Mistakes
@@ -119,10 +118,8 @@ When suggesting HTTP retry:
 ## Language-Specific Tips
 
 - **Python:** Wrap the shared client (`requests.Session` or `httpx.AsyncClient`) with a decorator that inspects `response.status_code` / catches `Timeout`/`ConnectionError`; inject the client so it can be mocked in tests. Full details in [python-examples.md](./references/python-examples.md).
-- **Go:** Implement retry as an `http.RoundTripper` middleware wrapping the shared `*http.Client`'s `Transport`, so every call through that client retries transparently. Full details in [golang-examples.md](./references/golang-examples.md#go-specific-tips).
 - **C#:** Use `IHttpClientFactory` with a Polly `AddPolicyHandler` registered once per named/typed client, and a predicate that retries only on `HttpRequestException` or HTTP 5xx responses (never 4xx, including 408). Full details in [csharp-examples.md](./references/csharp-examples.md#c-specific-tips).
 
 ## References
 - **Python**: [python-examples.md](./references/python-examples.md)
-- **Go**: [golang-examples.md](./references/golang-examples.md)
 - **C#**: [csharp-examples.md](./references/csharp-examples.md)
