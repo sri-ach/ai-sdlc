@@ -1,6 +1,6 @@
 ---
 name: solid-design
-description: "Apply SOLID principles when designing, reviewing, or refactoring code in Python or C#. Detect violations like classes with multiple responsibilities, if-elif/switch chains on types, forced empty implementations, fat interfaces, and direct dependency instantiation."
+description: "Apply SOLID principles when designing, reviewing, or refactoring code in Python, C#, or Java. Detect violations like classes with multiple responsibilities, if-elif/switch chains on types, forced empty implementations, fat interfaces, and direct dependency instantiation."
 ---
 
 # SOLID Design Principles Expert
@@ -22,7 +22,7 @@ Trigger when user mentions or code exhibits:
 
 **Benefits:** Each class/type has one responsibility, easy to test, reusable components.
 
-**Examples:** [Python](./references/python-examples.md#single-responsibility-principle-srp) · [C#](./references/csharp-examples.md#single-responsibility-principle-srp)
+**Examples:** [Python](./references/python-examples.md#single-responsibility-principle-srp) · [C#](./references/csharp-examples.md#single-responsibility-principle-srp) · [Java](./references/java-examples.md#single-responsibility-principle-srp)
 
 ---
 
@@ -33,7 +33,7 @@ Trigger when user mentions or code exhibits:
 
 **Benefits:** Add new types without modifying existing code, extensible via registration/polymorphism.
 
-**Examples:** [Python](./references/python-examples.md#openclosed-principle-ocp) · [C#](./references/csharp-examples.md#openclosed-principle-ocp)
+**Examples:** [Python](./references/python-examples.md#openclosed-principle-ocp) · [C#](./references/csharp-examples.md#openclosed-principle-ocp) · [Java](./references/java-examples.md#openclosed-principle-ocp)
 
 ---
 
@@ -44,7 +44,7 @@ Trigger when user mentions or code exhibits:
 
 **Benefits:** Polymorphism works correctly, no unexpected behaviors when swapping implementations.
 
-**Examples:** [Python](./references/python-examples.md#liskov-substitution-principle-lsp) · [C#](./references/csharp-examples.md#liskov-substitution-principle-lsp)
+**Examples:** [Python](./references/python-examples.md#liskov-substitution-principle-lsp) · [C#](./references/csharp-examples.md#liskov-substitution-principle-lsp) · [Java](./references/java-examples.md#liskov-substitution-principle-lsp)
 
 ---
 
@@ -55,7 +55,7 @@ Trigger when user mentions or code exhibits:
 
 **Benefits:** Focused interfaces, no forced implementations, clear contracts.
 
-**Examples:** [Python](./references/python-examples.md#interface-segregation-principle-isp) · [C#](./references/csharp-examples.md#interface-segregation-principle-isp)
+**Examples:** [Python](./references/python-examples.md#interface-segregation-principle-isp) · [C#](./references/csharp-examples.md#interface-segregation-principle-isp) · [Java](./references/java-examples.md#interface-segregation-principle-isp)
 
 ---
 
@@ -66,7 +66,7 @@ Trigger when user mentions or code exhibits:
 
 **Benefits:** Testable, flexible, loosely coupled, easy to swap implementations.
 
-**Examples:** [Python](./references/python-examples.md#dependency-inversion-principle-dip) · [C#](./references/csharp-examples.md#dependency-inversion-principle-dip)
+**Examples:** [Python](./references/python-examples.md#dependency-inversion-principle-dip) · [C#](./references/csharp-examples.md#dependency-inversion-principle-dip) · [Java](./references/java-examples.md#dependency-inversion-principle-dip)
 
 ---
 
@@ -93,6 +93,7 @@ Load the reference file matching the file you're working in — each covers all 
 |----------|----------------|-----------|
 | Python | `.py` | [python-examples.md](./references/python-examples.md) (or [solid-design-principles.md](./references/solid-design-principles.md) for a deeper real-world example + IDE/tooling support) |
 | C# | `.cs` | [csharp-examples.md](./references/csharp-examples.md) |
+| Java | `.java` | [java-examples.md](./references/java-examples.md) |
 
 ## Response Format
 
@@ -107,6 +108,7 @@ When identifying SOLID violations:
 
 - **Python:** `Protocol` (PEP 544) for structural/duck-typed interfaces; `ABC` for explicit contracts; `dataclasses` for data-only classes (SRP); type hints + `mypy --strict` to catch DIP/LSP/ISP issues. Full details in [python-examples.md](./references/python-examples.md) and [solid-design-principles.md](./references/solid-design-principles.md).
 - **C#:** Interfaces (`I`-prefixed) for every injected dependency; a DI container (e.g. `Microsoft.Extensions.DependencyInjection`) as the composition root; `sealed` to lock down a finalized contract; multiple interface implementation makes ISP splits cheap. Full details in [csharp-examples.md](./references/csharp-examples.md#c-specific-tips).
+- **Java:** Interfaces for every injected dependency; a DI framework (Spring, Guice, CDI) as the composition root; `final` to lock down a finalized contract; `record` types for SRP-focused, immutable data-only types. Full details in [java-examples.md](./references/java-examples.md#java-specific-tips).
 
 ## When NOT to Apply SOLID
 
@@ -128,5 +130,6 @@ Don't over-engineer:
 ## References
 - **Python**: [python-examples.md](./references/python-examples.md) · [solid-design-principles.md](./references/solid-design-principles.md) (real-world example + IDE/tooling)
 - **C#**: [csharp-examples.md](./references/csharp-examples.md)
+- **Java**: [java-examples.md](./references/java-examples.md)
 - **Book**: "Clean Architecture" by Robert C. Martin
 - **SOLID in Python**: https://realpython.com/solid-principles-python/

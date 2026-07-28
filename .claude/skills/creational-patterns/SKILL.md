@@ -1,6 +1,6 @@
 ---
 name: creational-patterns
-description: "Apply creational design patterns for flexible object creation in Python or C#. Detect opportunities for factory methods, builders, and dependency injection. Warn against singleton anti-patterns and service locators."
+description: "Apply creational design patterns for flexible object creation in Python, C#, or Java. Detect opportunities for factory methods, builders, and dependency injection. Warn against singleton anti-patterns and service locators."
 ---
 
 # Creational Design Patterns Expert
@@ -22,7 +22,7 @@ Trigger when user mentions or code exhibits:
 
 **Benefits:** Easy to add new types, extensible via registration, follows Open/Closed Principle.
 
-**Examples:** [Python](./references/python-examples.md#factory-method-pattern) · [C#](./references/csharp-examples.md#factory-method-pattern)
+**Examples:** [Python](./references/python-examples.md#factory-method-pattern) · [C#](./references/csharp-examples.md#factory-method-pattern) · [Java](./references/java-examples.md#factory-method-pattern)
 
 ---
 
@@ -33,7 +33,7 @@ Trigger when user mentions or code exhibits:
 
 **Benefits:** Readable, flexible, safe validation, self-documenting, easy to create variations.
 
-**Examples:** [Python](./references/python-examples.md#builder-pattern) · [C#](./references/csharp-examples.md#builder-pattern)
+**Examples:** [Python](./references/python-examples.md#builder-pattern) · [C#](./references/csharp-examples.md#builder-pattern) · [Java](./references/java-examples.md#builder-pattern)
 
 ---
 
@@ -44,7 +44,7 @@ Trigger when user mentions or code exhibits:
 
 **Benefits:** Testable, flexible, loosely coupled, explicit dependencies.
 
-**Examples:** [Python](./references/python-examples.md#dependency-injection) · [C#](./references/csharp-examples.md#dependency-injection)
+**Examples:** [Python](./references/python-examples.md#dependency-injection) · [C#](./references/csharp-examples.md#dependency-injection) · [Java](./references/java-examples.md#dependency-injection)
 
 ---
 
@@ -65,7 +65,7 @@ Trigger when user mentions or code exhibits:
 - Can't use dependency injection
 - Understand the testability cost
 
-**Examples:** [Python](./references/python-examples.md#singleton-pattern-anti-pattern-warning) · [C#](./references/csharp-examples.md#singleton-pattern-anti-pattern-warning)
+**Examples:** [Python](./references/python-examples.md#singleton-pattern-anti-pattern-warning) · [C#](./references/csharp-examples.md#singleton-pattern-anti-pattern-warning) · [Java](./references/java-examples.md#singleton-pattern-anti-pattern-warning)
 
 ---
 
@@ -77,6 +77,7 @@ Load the reference file matching the file you're working in — each covers all 
 |----------|----------------|-----------|
 | Python | `.py` | [python-examples.md](./references/python-examples.md) (or [creational-design-patterns.md](./references/creational-design-patterns.md) for deeper, real-world examples) |
 | C# | `.cs` | [csharp-examples.md](./references/csharp-examples.md) |
+| Java | `.java` | [java-examples.md](./references/java-examples.md) |
 
 ## Pattern Selection Decision Tree
 
@@ -117,6 +118,7 @@ When addressing creational pattern opportunities:
 
 - **Python:** Dictionary-based registries for Factory Method; `dataclasses(frozen=True)` for immutable Builder products; `Protocol` (PEP 544) for dependency interfaces; module-level instances instead of Singleton; `functools.cached_property` for lazy init. Full list in [python-examples.md](./references/python-examples.md).
 - **C#:** `Func<T>` dictionaries for Factory Method; fluent Builder over `record` types; built-in DI container (`IServiceCollection`) instead of hand-rolled service locators; `AddSingleton`/`AddScoped`/`AddTransient` instead of the classic Singleton pattern. Full list in [csharp-examples.md](./references/csharp-examples.md#c-specific-tips).
+- **Java:** `Map<String, Supplier<T>>` registries for Factory Method; `record` types with a nested Builder class; a DI framework (Spring, Guice, CDI) instead of hand-rolled service locators; default singleton bean scope instead of the classic Singleton pattern. Full list in [java-examples.md](./references/java-examples.md#java-specific-tips).
 
 ## When NOT to Use Patterns
 
@@ -134,6 +136,7 @@ Remember: Dependency Injection is almost always beneficial. Singleton is almost 
 - **Python (concise)**: [python-examples.md](./references/python-examples.md)
 - **Python (real-world)**: [creational-design-patterns.md](./references/creational-design-patterns.md) - Larger, multi-class scenarios for Factory Method, Builder, and DI (no repeated definitions/WRONG-CORRECT basics — those live in python-examples.md and above; Singleton alternatives are fully covered in python-examples.md, so no separate real-world example is needed)
 - **C#**: [csharp-examples.md](./references/csharp-examples.md)
+- **Java**: [java-examples.md](./references/java-examples.md)
 - **Python Patterns**: https://refactoring.guru/design-patterns/python
 - **C# Patterns**: https://refactoring.guru/design-patterns/csharp
 - **Gang of Four Book**: "Design Patterns: Elements of Reusable Object-Oriented Software" by Gamma et al. (classic patterns reference)

@@ -1,6 +1,6 @@
 ---
 name: retry-db
-description: "Apply retry logic for transient database connection failures in Python or C#. Detect repository/data-access methods missing retry on connection drops, pool exhaustion, or transient network errors, and recommend exponential backoff with correct idempotency safeguards."
+description: "Apply retry logic for transient database connection failures in Python, C#, or Java. Detect repository/data-access methods missing retry on connection drops, pool exhaustion, or transient network errors, and recommend exponential backoff with correct idempotency safeguards."
 ---
 
 # Database Retry Pattern Expert
@@ -91,6 +91,7 @@ Load the reference file matching the file you're working in — each covers the 
 |----------|----------------|-----------|
 | Python | `.py` | [python-examples.md](./references/python-examples.md) |
 | C# | `.cs` | [csharp-examples.md](./references/csharp-examples.md) |
+| Java | `.java` | [java-examples.md](./references/java-examples.md) |
 
 ## Common Mistakes
 
@@ -121,7 +122,9 @@ When suggesting database retry:
 
 - **Python:** Wrap the gateway method with a decorator (`functools.wraps`) that loops with `time.sleep`/`await asyncio.sleep`; distinguish transient vs. permanent via driver-specific exception types (e.g. an "operational error" vs. an "integrity error"). Full details in [python-examples.md](./references/python-examples.md).
 - **C#:** Use a resilience library (e.g. Polly) with `WaitAndRetryAsync` and a predicate that checks `IsTransient` on the driver exception, rather than hand-rolling a loop. Full details in [csharp-examples.md](./references/csharp-examples.md#c-specific-tips).
+- **Java:** Classify with Spring's `TransientDataAccessException` hierarchy (or JDBC `SQLTransientException`) and wrap the gateway with resilience4j's `Retry` rather than a hand-rolled loop. Full details in [java-examples.md](./references/java-examples.md#java-specific-tips).
 
 ## References
 - **Python**: [python-examples.md](./references/python-examples.md)
 - **C#**: [csharp-examples.md](./references/csharp-examples.md)
+- **Java**: [java-examples.md](./references/java-examples.md)

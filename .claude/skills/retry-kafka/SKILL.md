@@ -1,6 +1,6 @@
 ---
 name: retry-kafka
-description: "Apply retry logic for transient Kafka consumer and producer failures in Python or C#. Detect consumer handlers that crash on broker/network errors without a dead-letter fallback, and non-idempotent producers, then recommend retry with backoff plus safe failure handling."
+description: "Apply retry logic for transient Kafka consumer and producer failures in Python, C#, or Java. Detect consumer handlers that crash on broker/network errors without a dead-letter fallback, and non-idempotent producers, then recommend retry with backoff plus safe failure handling."
 ---
 
 # Kafka Retry Pattern Expert
@@ -91,6 +91,7 @@ Load the reference file matching the file you're working in — each covers the 
 |----------|----------------|-----------|
 | Python | `.py` | [python-examples.md](./references/python-examples.md) |
 | C# | `.cs` | [csharp-examples.md](./references/csharp-examples.md) |
+| Java | `.java` | [java-examples.md](./references/java-examples.md) |
 
 ## Common Mistakes
 
@@ -121,7 +122,9 @@ When suggesting Kafka retry:
 
 - **Python:** Wrap the handler with a retry decorator using `time.sleep`/`await asyncio.sleep`; on exhaustion, produce to a `<topic>.dlq` topic via the producer client before committing the offset. Full details in [python-examples.md](./references/python-examples.md).
 - **C#:** Use the Confluent.Kafka .NET client's `ConsumeException.Error.IsFatal`/`IsBrokerError` to classify, and set `EnableIdempotence = true` on the `ProducerConfig`. Full details in [csharp-examples.md](./references/csharp-examples.md#c-specific-tips).
+- **Java:** Classify with `org.apache.kafka.common.errors.RetriableException` vs. authorization/deserialization exceptions, and set `ENABLE_IDEMPOTENCE_CONFIG = true` on `ProducerConfig`; Spring Kafka's `DefaultErrorHandler` + `DeadLetterPublishingRecoverer` implement this declaratively. Full details in [java-examples.md](./references/java-examples.md#java-specific-tips).
 
 ## References
 - **Python**: [python-examples.md](./references/python-examples.md)
 - **C#**: [csharp-examples.md](./references/csharp-examples.md)
+- **Java**: [java-examples.md](./references/java-examples.md)

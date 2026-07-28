@@ -174,7 +174,7 @@ Always include:
 - Get current date in `YYYY-MMM-DDTHH:MM` format (e.g., `2026-Feb-20T14:30`)
 - Create descriptive name from reviewed code (e.g., from class name or file name)
 - Format: `review_[YYYY-MMM-DDTHH-MM]_[description].md`
-- Example: `review_2026-Feb-20T14-30_edge_mgmt.md`
+- Example: `review_2026-July-20T14-30_order.md`
 - Save under `.refactor/` (create directory if needed)
 
 ### Step 2: Create the Report File

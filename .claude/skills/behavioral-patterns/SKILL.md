@@ -1,6 +1,6 @@
 ---
 name: behavioral-patterns
-description: "Apply behavioral design patterns for algorithms and object interactions in Python or C#. Detect opportunities for strategy (algorithms), observer (notifications), command (operations), template method (algorithm skeleton), and state (state-dependent behavior)."
+description: "Apply behavioral design patterns for algorithms and object interactions in Python, C#, or Java. Detect opportunities for strategy (algorithms), observer (notifications), command (operations), template method (algorithm skeleton), and state (state-dependent behavior)."
 ---
 
 # Behavioral Design Patterns Expert
@@ -31,7 +31,7 @@ Trigger when user mentions or code exhibits:
 
 **Benefits:** Easy to add new algorithms, testable strategies, no conditional logic, algorithms isolated.
 
-**Examples:** [Python](./references/python-examples.md#strategy-pattern) · [C#](./references/csharp-examples.md#strategy-pattern)
+**Examples:** [Python](./references/python-examples.md#strategy-pattern) · [C#](./references/csharp-examples.md#strategy-pattern) · [Java](./references/java-examples.md#strategy-pattern)
 
 ---
 
@@ -44,7 +44,7 @@ Trigger when user mentions or code exhibits:
 
 **Watch for:** Observer references can leak memory if never detached — check the language reference for the idiomatic cleanup approach (e.g. `weakref` in Python).
 
-**Examples:** [Python](./references/python-examples.md#observer-pattern) · [C#](./references/csharp-examples.md#observer-pattern)
+**Examples:** [Python](./references/python-examples.md#observer-pattern) · [C#](./references/csharp-examples.md#observer-pattern) · [Java](./references/java-examples.md#observer-pattern)
 
 ---
 
@@ -55,7 +55,7 @@ Trigger when user mentions or code exhibits:
 
 **Benefits:** Undo/redo support, operation queuing, command history, decouples invoker from receiver.
 
-**Examples:** [Python](./references/python-examples.md#command-pattern) · [C#](./references/csharp-examples.md#command-pattern)
+**Examples:** [Python](./references/python-examples.md#command-pattern) · [C#](./references/csharp-examples.md#command-pattern) · [Java](./references/java-examples.md#command-pattern)
 
 ---
 
@@ -70,7 +70,7 @@ Trigger when user mentions or code exhibits:
 
 **Benefits:** Algorithm structure in one place, avoid code duplication, subclasses control specific steps only.
 
-**Examples:** [Python](./references/python-examples.md#template-method-pattern) · [C#](./references/csharp-examples.md#template-method-pattern)
+**Examples:** [Python](./references/python-examples.md#template-method-pattern) · [C#](./references/csharp-examples.md#template-method-pattern) · [Java](./references/java-examples.md#template-method-pattern)
 
 ---
 
@@ -85,7 +85,7 @@ Trigger when user mentions or code exhibits:
 
 **Benefits:** State-specific behavior encapsulated, state transitions explicit, eliminates complex conditionals.
 
-**Examples:** [Python](./references/python-examples.md#state-pattern) · [C#](./references/csharp-examples.md#state-pattern)
+**Examples:** [Python](./references/python-examples.md#state-pattern) · [C#](./references/csharp-examples.md#state-pattern) · [Java](./references/java-examples.md#state-pattern)
 
 ---
 
@@ -97,6 +97,7 @@ Load the reference file matching the file you're working in — each covers all 
 |----------|----------------|-----------|
 | Python | `.py` | [python-examples.md](./references/python-examples.md) (or [behavioral-design-patterns.md](./references/behavioral-design-patterns.md) for deeper, real-world examples) |
 | C# | `.cs` | [csharp-examples.md](./references/csharp-examples.md) |
+| Java | `.java` | [java-examples.md](./references/java-examples.md) |
 
 ## Response Format
 
@@ -111,6 +112,7 @@ When addressing behavioral pattern opportunities:
 
 - **Python:** `Protocol`/callables for lightweight strategies; `weakref` for observers to prevent memory leaks; `dataclasses` for command state; `ABC` for template methods. Full list in [python-examples.md](./references/python-examples.md).
 - **C#:** Native `event`/`Action<T>`/`Func<T>` delegates for lightweight Strategy/Observer; `abstract class` + sealed template method for Template Method; unsubscribe (`-=`) from events to avoid leaks. Full list in [csharp-examples.md](./references/csharp-examples.md#c-specific-tips).
+- **Java:** Functional interfaces (`Function<T,R>`, `Supplier<T>`) with lambdas for lightweight Strategy; `abstract class` + `final` template method for Template Method; detach listeners or use `WeakReference` to avoid leaks. Full list in [java-examples.md](./references/java-examples.md#java-specific-tips).
 
 ## When NOT to Use Patterns
 
@@ -129,6 +131,7 @@ Remember: Behavioral patterns manage complexity in algorithms and interactions. 
 - **Python (concise)**: [python-examples.md](./references/python-examples.md)
 - **Python (real-world)**: [behavioral-design-patterns.md](./references/behavioral-design-patterns.md) - Larger, multi-class scenarios for each pattern (no repeated definitions/WRONG-CORRECT basics — those live in python-examples.md and above)
 - **C#**: [csharp-examples.md](./references/csharp-examples.md)
+- **Java**: [java-examples.md](./references/java-examples.md)
 - **Python Patterns**: https://refactoring.guru/design-patterns/python
 - **C# Patterns**: https://refactoring.guru/design-patterns/csharp
 - **Gang of Four Book**: "Design Patterns: Elements of Reusable Object-Oriented Software" by Gamma et al. (classic patterns reference)
